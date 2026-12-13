@@ -24,6 +24,17 @@ export interface TrainerAchievement {
   badgeType: BallTheme;
 }
 
+export interface CertificateBadge {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialUrl?: string;
+  documentUrl?: string;
+  image?: string;
+  badgeType: BallTheme;
+}
+
 export const portfolioConfig = {
   brand: {
     logoText: "<PokeDev.io />",
@@ -72,8 +83,8 @@ export const portfolioConfig = {
       id: "cybersecurity",
       name: "Cybersecurity",
       ballTheme: "great",
-      atk: 10,
-      def: 10,
+      atk: 2,
+      def: 3,
       accentColor: "#38BDF8",
       barGradient: "from-cyan-400 to-sky-500",
       glowColor: "rgba(56, 189, 248, 0.35)",
@@ -84,8 +95,8 @@ export const portfolioConfig = {
       id: "machine-learning",
       name: "Machine Learning",
       ballTheme: "master",
-      atk: 10,
-      def: 10,
+      atk: 1,
+      def: 3,
       accentColor: "#C084FC",
       barGradient: "from-purple-400 to-fuchsia-500",
       glowColor: "rgba(192, 132, 252, 0.35)",
@@ -96,8 +107,8 @@ export const portfolioConfig = {
       id: "web-dev",
       name: "Web Dev",
       ballTheme: "poke",
-      atk: 10,
-      def: 10,
+      atk: 5,
+      def: 4,
       accentColor: "#F87171",
       barGradient: "from-rose-400 to-red-500",
       glowColor: "rgba(248, 113, 113, 0.35)",
@@ -108,8 +119,8 @@ export const portfolioConfig = {
       id: "python",
       name: "Python",
       ballTheme: "ultra",
-      atk: 10,
-      def: 10,
+      atk: 6,
+      def: 8,
       accentColor: "#FACC15",
       barGradient: "from-amber-300 to-yellow-500",
       glowColor: "rgba(250, 204, 21, 0.35)",
@@ -120,8 +131,8 @@ export const portfolioConfig = {
       id: "cpp",
       name: "C++",
       ballTheme: "safari",
-      atk: 10,
-      def: 10,
+      atk: 5,
+      def: 4,
       accentColor: "#4ADE80",
       barGradient: "from-emerald-400 to-green-500",
       glowColor: "rgba(74, 222, 128, 0.35)",
@@ -151,4 +162,15 @@ export const portfolioConfig = {
       badgeType: "ultra",
     },
   ] satisfies TrainerAchievement[],
+  certificates: [
+    {
+      id: "coursera-create-first-python-program",
+      title: "Create Your First Python Program From UST",
+      issuer: "Coursera",
+      date: "Dec 12, 2026",
+      credentialUrl: "https://coursera.org/verify/LXYFI93NWZ67",
+      documentUrl: "/certificates/create-your-first-python-program-from-ust.pdf",
+      badgeType: "ultra",
+    },
+  ] satisfies CertificateBadge[],
 };

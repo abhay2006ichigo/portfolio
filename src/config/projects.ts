@@ -1,7 +1,9 @@
+export type ProjectCategory = "Cybersecurity" | "ML / AI" | "Web Dev";
+
 export interface Project {
   id: string;
   title: string;
-  questType: string;
+  questType: ProjectCategory;
   description: string;
   highlights?: string[];
   techStack: string[];
@@ -11,7 +13,7 @@ export interface Project {
   featured: boolean;
 }
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: "trusthire",
     title: "TrustHire",
@@ -49,4 +51,4 @@ export const projects = [
     liveUrl: "https://mini-project-expense-tracker-expens.vercel.app/login",
     featured: true,
   },
-] satisfies Project[];
+];

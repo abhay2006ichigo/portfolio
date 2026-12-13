@@ -7,7 +7,9 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
+import { BadgesSection } from "@/components/BadgesSection";
 import { BattleRecordSection } from "@/components/BattleRecordSection";
+import { GitHubReposSection } from "@/components/GitHubReposSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { BattleModal } from "@/components/BattleModal";
 import { PokeballIcon } from "@/components/PokeballIcon";
@@ -53,11 +55,13 @@ export function PortfolioClient({ initialBattleRecord }: PortfolioClientProps) {
       <main className="pb-16">
         <HeroSection battleRecord={battleRecord} />
         <SkillsSection />
+        <BadgesSection />
         <BattleRecordSection
           battleRecord={battleRecord}
           isRefreshing={isRefreshing}
           onRefresh={handleRefresh}
         />
+        <GitHubReposSection />
         <ProjectsSection />
         <AboutSection />
       </main>
