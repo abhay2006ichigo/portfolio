@@ -52,6 +52,11 @@ export const portfolioConfig = {
     },
     baseXp: 1200,
     xpPerLevel: 500,
+    xpRewards: {
+      githubContribution: 15,
+      githubRepository: 100,
+      leetcodeSolved: 40,
+    },
     bio: "Crafting resilient full-stack applications, hunting security vulnerabilities, and training intelligent ML models across the digital ecosystem. Specialized in Cybersecurity, Machine Learning, and Full-Stack Web Development.",
     aboutExtended:
       "I treat every engineering challenge like a high-stakes Gym Battle—combining offensive/defensive security thinking, data-driven machine learning pipelines, and crisp full-stack architecture. Whether I'm auditing network traffic, optimizing C++ algorithms on LeetCode, or shipping Next.js interfaces, I'm always grinding for the next level.",

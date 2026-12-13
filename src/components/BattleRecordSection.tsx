@@ -253,13 +253,19 @@ export function BattleRecordSection({
                   </div>
 
                   {/* Summary Badges */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-3 gap-3">
                     <div className="rounded-xl border border-[#1F2937] bg-[#0B0F19]/80 p-3">
                       <div className="font-mono text-[11px] text-slate-400">
                         Total Contributions
                       </div>
                       <div className="font-display text-xl font-bold text-emerald-400">
                         {github?.totalContributions.toLocaleString()}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-[#1F2937] bg-[#0B0F19]/80 p-3">
+                      <div className="font-mono text-[11px] text-slate-400">Owned Repos</div>
+                      <div className="font-display text-xl font-bold text-amber-300">
+                        {github?.repositoryCount.toLocaleString()}
                       </div>
                     </div>
                     <div className="rounded-xl border border-[#1F2937] bg-[#0B0F19]/80 p-3">

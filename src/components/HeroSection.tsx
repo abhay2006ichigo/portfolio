@@ -121,6 +121,9 @@ export function HeroSection({ battleRecord }: HeroSectionProps) {
                     <span className="text-amber-300">XP:</span>
                     <span className="text-slate-200">{totalXp.toLocaleString()}</span>
                   </div>
+                  <p className="mb-1 font-mono text-[8px] text-slate-400">
+                    +100 / repo · +40 / solved · +15 / contribution
+                  </p>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 shadow-[0_0_8px_rgba(250,204,21,0.6)] transition-all duration-700"
