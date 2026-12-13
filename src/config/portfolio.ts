@@ -18,18 +18,6 @@ export interface RadarStat {
   value: number; // 0 - 100
 }
 
-export interface ProjectConfig {
-  id: string;
-  title: string;
-  questRank: "S-RANK" | "A-RANK" | "B-RANK";
-  description: string;
-  thumbnail: string;
-  tags: string[];
-  liveUrl?: string;
-  sourceUrl?: string;
-  featured?: boolean;
-}
-
 export interface TrainerAchievement {
   title: string;
   subtitle: string;
@@ -45,7 +33,7 @@ export const portfolioConfig = {
     firstName: "ABHAY",
     lastName: "VISHWAKRAMA",
     subtitle: "Hi, I'm Abhay — Developer & Trainer",
-    level: 28,
+    level: 19,
     classTitle: "DEVELOPER",
     hp: {
       current: 100,
@@ -84,8 +72,8 @@ export const portfolioConfig = {
       id: "cybersecurity",
       name: "Cybersecurity",
       ballTheme: "great",
-      atk: 92,
-      def: 95,
+      atk: 10,
+      def: 10,
       accentColor: "#38BDF8",
       barGradient: "from-cyan-400 to-sky-500",
       glowColor: "rgba(56, 189, 248, 0.35)",
@@ -96,8 +84,8 @@ export const portfolioConfig = {
       id: "machine-learning",
       name: "Machine Learning",
       ballTheme: "master",
-      atk: 89,
-      def: 91,
+      atk: 10,
+      def: 10,
       accentColor: "#C084FC",
       barGradient: "from-purple-400 to-fuchsia-500",
       glowColor: "rgba(192, 132, 252, 0.35)",
@@ -108,8 +96,8 @@ export const portfolioConfig = {
       id: "web-dev",
       name: "Web Dev",
       ballTheme: "poke",
-      atk: 96,
-      def: 94,
+      atk: 10,
+      def: 10,
       accentColor: "#F87171",
       barGradient: "from-rose-400 to-red-500",
       glowColor: "rgba(248, 113, 113, 0.35)",
@@ -120,8 +108,8 @@ export const portfolioConfig = {
       id: "python",
       name: "Python",
       ballTheme: "ultra",
-      atk: 94,
-      def: 90,
+      atk: 10,
+      def: 10,
       accentColor: "#FACC15",
       barGradient: "from-amber-300 to-yellow-500",
       glowColor: "rgba(250, 204, 21, 0.35)",
@@ -132,8 +120,8 @@ export const portfolioConfig = {
       id: "cpp",
       name: "C++",
       ballTheme: "safari",
-      atk: 88,
-      def: 86,
+      atk: 10,
+      def: 10,
       accentColor: "#4ADE80",
       barGradient: "from-emerald-400 to-green-500",
       glowColor: "rgba(74, 222, 128, 0.35)",
@@ -163,36 +151,4 @@ export const portfolioConfig = {
       badgeType: "ultra",
     },
   ] satisfies TrainerAchievement[],
-  projects: [
-    {
-      id: "sentinel-ids",
-      title: "SentinelNet IDS",
-      questRank: "S-RANK",
-      description:
-        "Real-time network intrusion detection system combining Scapy packet inspection with an ML anomaly classifier and a live WebSocket threat HUD.",
-      thumbnail: "/images/quest-cyber.svg",
-      tags: ["Python", "Cybersecurity", "PyTorch", "Next.js"],
-      featured: true,
-    },
-    {
-      id: "cortex-vision",
-      title: "CortexVision AI",
-      questRank: "A-RANK",
-      description:
-        "End-to-end machine learning workbench for training, evaluating, and visualizing computer vision and tabular models with interactive confusion matrices.",
-      thumbnail: "/images/quest-ml.svg",
-      tags: ["Machine Learning", "Python", "React", "FastAPI"],
-      featured: true,
-    },
-    {
-      id: "pokedev-arena",
-      title: "PokeDev Arena",
-      questRank: "S-RANK",
-      description:
-        "Full-stack competitive coding & developer telemetry platform featuring live GitHub/LeetCode sync, custom C++ judge sandbox, and RPG progression.",
-      thumbnail: "/images/quest-web.svg",
-      tags: ["TypeScript", "Next.js", "C++", "Tailwind"],
-      featured: true,
-    },
-  ] satisfies ProjectConfig[],
 };
