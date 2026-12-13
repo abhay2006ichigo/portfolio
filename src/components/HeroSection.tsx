@@ -46,10 +46,10 @@ export function HeroSection({ battleRecord }: HeroSectionProps) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#quests"
-              className="inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_0_24px_rgba(255,255,255,0.22)] transition-all hover:-translate-y-0.5 hover:bg-cyan-50 hover:shadow-[0_0_28px_rgba(56,189,248,0.45)]"
+              className="group inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_0_24px_rgba(255,255,255,0.22)] transition-all hover:-translate-y-0.5 hover:bg-cyan-50 hover:shadow-[0_0_28px_rgba(56,189,248,0.45)]"
             >
               <span>Explore Projects</span>
-              <PokeballIcon theme="standard" className="h-4 w-4" />
+              <PokeballIcon theme="standard" className="group-hover:animate-pokemon-catch h-4 w-4" />
             </a>
 
             {trainer.resumeUrl && (
@@ -80,6 +80,12 @@ export function HeroSection({ battleRecord }: HeroSectionProps) {
               />
               {/* Dark vignette for HUD readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-[#0B0F19]/50" />
+
+              {/* Floating Pokéballs add a little world-map energy to the trainer HUD. */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <PokeballIcon theme="great" className="pokemon-float absolute top-[38%] left-[12%] h-6 w-6 opacity-70 drop-shadow-[0_0_12px_rgba(56,189,248,0.55)]" />
+                <PokeballIcon theme="master" className="pokemon-float-delayed absolute bottom-[27%] left-[43%] h-5 w-5 opacity-60 drop-shadow-[0_0_12px_rgba(232,121,249,0.55)]" />
+              </div>
 
               {/* Top-Left Level Badge */}
               <div className="absolute top-3.5 left-3.5 rounded-lg border border-slate-500/40 bg-[#0B0F19]/85 px-3 py-1.5 backdrop-blur-md">
@@ -115,6 +121,9 @@ export function HeroSection({ battleRecord }: HeroSectionProps) {
                     <span className="text-amber-300">XP:</span>
                     <span className="text-slate-200">{totalXp.toLocaleString()}</span>
                   </div>
+                  <p className="mb-1 font-mono text-[8px] text-slate-400">
+                    +100 / repo · +40 / solved · +15 / contribution
+                  </p>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 shadow-[0_0_8px_rgba(250,204,21,0.6)] transition-all duration-700"

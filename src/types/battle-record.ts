@@ -13,6 +13,7 @@ export interface LanguageStat {
 export interface GitHubStats {
   username: string;
   totalContributions: number;
+  repositoryCount: number;
   currentStreak: number;
   longestStreak: number;
   topLanguages: LanguageStat[];

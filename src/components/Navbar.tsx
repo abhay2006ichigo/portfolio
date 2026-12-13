@@ -13,6 +13,7 @@ const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About Trainer", href: "#about" },
   { label: "Technical Skills", href: "#skills" },
+  { label: "Badges", href: "#badges" },
   { label: "Quest Log (Projects)", href: "#quests" },
   { label: "Battle Record (Stats)", href: "#battle-record" },
 ];
@@ -25,7 +26,7 @@ export function Navbar({ onOpenBattleModal }: NavbarProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a href="#home" className="group flex items-center gap-2.5">
-          <span className="transition-transform duration-300 group-hover:rotate-45">
+          <span className="group-hover:animate-pokemon-catch transition-transform duration-300 group-hover:rotate-45">
             <PokeballIcon theme="standard" className="h-6 w-6" />
           </span>
           <span className="font-mono text-base font-bold tracking-tight text-white sm:text-lg">

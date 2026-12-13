@@ -23,7 +23,7 @@ function buildFallbackWeeks(): HeatmapDay[][] {
   const start = new Date(end);
   start.setUTCDate(start.getUTCDate() - 52 * 7 - start.getUTCDay());
 
-  let cursor = new Date(start);
+  const cursor = new Date(start);
   for (let w = 0; w < 53; w++) {
     const week: HeatmapDay[] = [];
     for (let d = 0; d < 7; d++) {
@@ -71,6 +71,7 @@ export async function fetchGitHubStats(username: string): Promise<GitHubStats> {
     return {
       username,
       totalContributions: 0,
+      repositoryCount: 0,
       currentStreak: 0,
       longestStreak: 0,
       topLanguages: [],
@@ -95,6 +96,7 @@ export async function fetchGitHubStats(username: string): Promise<GitHubStats> {
           }
         }
         repositories(first: 30, ownerAffiliations: OWNER, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
+          totalCount
           nodes {
             primaryLanguage {
               name
@@ -169,6 +171,7 @@ export async function fetchGitHubStats(username: string): Promise<GitHubStats> {
     return {
       username,
       totalContributions: calendar.totalContributions,
+      repositoryCount: user.repositories?.totalCount ?? 0,
       currentStreak: streaks.current,
       longestStreak: streaks.longest,
       topLanguages,
@@ -180,6 +183,7 @@ export async function fetchGitHubStats(username: string): Promise<GitHubStats> {
     return {
       username,
       totalContributions: 0,
+      repositoryCount: 0,
       currentStreak: 0,
       longestStreak: 0,
       topLanguages: [],
@@ -381,11 +385,13 @@ async function buildUnifiedBattleRecord(): Promise<UnifiedBattleRecord> {
   const unifiedStreaks = computeStreaksFromDays(mergedSorted);
   const totalActionsLastYear = mergedSorted.reduce((sum, d) => sum + d.count, 0);
 
-  // Dynamic XP calculation from GitHub contributions + LeetCode solved
+  // XP grows with GitHub activity, owned repositories, and LeetCode problems solved.
+  const { xpRewards } = portfolioConfig.trainer;
   const totalXp =
     portfolioConfig.trainer.baseXp +
-    github.totalContributions * 15 +
-    leetcode.totalSolved * 40;
+    github.totalContributions * xpRewards.githubContribution +
+    github.repositoryCount * xpRewards.githubRepository +
+    leetcode.totalSolved * xpRewards.leetcodeSolved;
   const xpPerLevel = portfolioConfig.trainer.xpPerLevel;
   const level = Math.max(portfolioConfig.trainer.level, Math.floor(totalXp / xpPerLevel));
   const xpIntoCurrentLevel = totalXp % xpPerLevel;

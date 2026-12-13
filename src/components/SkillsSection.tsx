@@ -28,7 +28,7 @@ export function SkillsSection() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {portfolioConfig.skills.map((skill) => {
               const isHovered = hoveredSkillId === skill.id;
-              const avgPower = Math.round((skill.atk + skill.def) / 2);
+              const avgPower = Math.round(((skill.atk + skill.def) / 2) * 10);
 
               return (
                 <div
@@ -87,8 +87,8 @@ export function SkillsSection() {
 
                     {/* ATK / DEF Stats */}
                     <div className="font-mono text-[11px] font-medium text-slate-400">
-                      ATK: <span className="text-slate-200">{skill.atk}%</span> / DEF:{" "}
-                      <span className="text-slate-200">{skill.def}%</span>
+                      ATK: <span className="text-slate-200">{skill.atk}/10</span> / DEF:{" "}
+                      <span className="text-slate-200">{skill.def}/10</span>
                     </div>
                   </div>
                 </div>

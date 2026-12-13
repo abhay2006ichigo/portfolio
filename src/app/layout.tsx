@@ -24,6 +24,14 @@ export const metadata: Metadata = {
   title: "Abhay Vishwakrama | PokeDev.io — Developer & Trainer",
   description:
     "Dark-mode Pokémon Trainer & RPG HUD developer portfolio featuring Cybersecurity, Machine Learning, Full-Stack Web Development, and live GitHub & LeetCode Battle Records.",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Github, Swords } from "lucide-react";
+import { ExternalLink, Swords } from "lucide-react";
 import { PokeballIcon } from "@/components/PokeballIcon";
 import { projects } from "@/config/projects";
-import type { Project } from "@/config/projects";
+import type { Project, ProjectCategory } from "@/config/projects";
 
-type QuestFilter = "All Quests" | "Cybersecurity" | "ML / AI" | "Web Dev";
+type QuestFilter = "All Quests" | ProjectCategory;
 
 const filters: QuestFilter[] = ["All Quests", "Cybersecurity", "ML / AI", "Web Dev"];
 
-const categoryStyles: Record<string, string> = {
+const categoryStyles: Record<ProjectCategory, string> = {
   Cybersecurity: "from-cyan-500/20 via-slate-900 to-blue-950/80 text-cyan-200",
   "ML / AI": "from-purple-500/20 via-slate-900 to-fuchsia-950/80 text-purple-200",
   "Web Dev": "from-rose-500/20 via-slate-900 to-orange-950/80 text-rose-200",
@@ -126,7 +126,9 @@ export function ProjectsSection() {
 
                   <div className="mt-5 flex items-center gap-3 border-t border-[#263247] pt-4">
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#334155] bg-[#0B0F19] px-3 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-cyan-400/50 hover:text-white">
-                      <Github className="h-3.5 w-3.5" />
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-3.5 w-3.5">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.99 10.99 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
                       <span>Code</span>
                     </a>
                     {project.liveUrl && (
