@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0B0F19"/>
+  <g stroke="#1F2937" stroke-width="1" opacity="0.55">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640"/>
+    <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+  <!-- App Window Frame -->
+  <rect x="64" y="40" width="512" height="280" rx="12" fill="#131A2A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.5"/>
+  <rect x="64" y="40" width="512" height="32" rx="12" fill="#0F172A"/>
+  <circle cx="88" cy="56" r="5" fill="#F87171"/>
+  <circle cx="106" cy="56" r="5" fill="#FACC15"/>
+  <circle cx="124" cy="56" r="5" fill="#4ADE80"/>
+  <!-- Telemetry Chart -->
+  <path d="M96 260 L168 210 L240 230 L312 150 L384 175 L456 115 L536 135" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 260 L168 210 L240 230 L312 150 L384 175 L456 115 L536 135 L536 280 L96 280 Z" fill="#22D3EE" opacity="0.12"/>
+  <circle cx="312" cy="150" r="6" fill="#FDE68A"/>
+  <circle cx="456" cy="115" r="6" fill="#FDE68A"/>
+  <!-- Mini Stat Bars -->
+  <rect x="96" y="96" width="110" height="10" rx="5" fill="#FDE68A" opacity="0.85"/>
+  <rect x="224" y="96" width="80" height="10" rx="5" fill="#38BDF8" opacity="0.65"/>
+</svg>

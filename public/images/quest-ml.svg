@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0B0F19"/>
+  <g stroke="#1F2937" stroke-width="1" opacity="0.5">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640"/>
+    <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+  <!-- Neural Network Connections -->
+  <g stroke="#C084FC" stroke-width="1.5" opacity="0.45">
+    <line x1="140" y1="100" x2="280" y2="80"/>
+    <line x1="140" y1="100" x2="280" y2="180"/>
+    <line x1="140" y1="180" x2="280" y2="80"/>
+    <line x1="140" y1="180" x2="280" y2="180"/>
+    <line x1="140" y1="180" x2="280" y2="280"/>
+    <line x1="140" y1="260" x2="280" y2="180"/>
+    <line x1="140" y1="260" x2="280" y2="280"/>
+    <line x1="280" y1="80" x2="420" y2="130"/>
+    <line x1="280" y1="180" x2="420" y2="130"/>
+    <line x1="280" y1="180" x2="420" y2="230"/>
+    <line x1="280" y1="280" x2="420" y2="230"/>
+    <line x1="420" y1="130" x2="520" y2="180"/>
+    <line x1="420" y1="230" x2="520" y2="180"/>
+  </g>
+  <!-- Nodes -->
+  <g fill="#131A2A" stroke-width="2.5">
+    <circle cx="140" cy="100" r="14" stroke="#38BDF8"/>
+    <circle cx="140" cy="180" r="14" stroke="#38BDF8"/>
+    <circle cx="140" cy="260" r="14" stroke="#38BDF8"/>
+    <circle cx="280" cy="80" r="16" stroke="#C084FC"/>
+    <circle cx="280" cy="180" r="16" stroke="#C084FC"/>
+    <circle cx="280" cy="280" r="16" stroke="#C084FC"/>
+    <circle cx="420" cy="130" r="16" stroke="#E879F9"/>
+    <circle cx="420" cy="230" r="16" stroke="#E879F9"/>
+    <circle cx="520" cy="180" r="20" stroke="#FDE68A"/>
+  </g>
+  <circle cx="520" cy="180" r="7" fill="#FDE68A"/>
+</svg>

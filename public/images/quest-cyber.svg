@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0B0F19"/>
+  <g stroke="#1F2937" stroke-width="1" opacity="0.6">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640"/>
+    <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+  <circle cx="320" cy="180" r="120" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+  <circle cx="320" cy="180" r="80" stroke="#38BDF8" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="320" cy="180" r="40" fill="#0F172A" stroke="#4ADE80" stroke-width="2"/>
+  <path d="M320 60V300M200 180H440" stroke="#38BDF8" stroke-width="1" opacity="0.35"/>
+  <path d="M320 180 L405 115" stroke="#4ADE80" stroke-width="2.5"/>
+  <circle cx="405" cy="115" r="6" fill="#4ADE80"/>
+  <circle cx="245" cy="135" r="5" fill="#F87171"/>
+  <circle cx="375" cy="245" r="5" fill="#38BDF8"/>
+  <!-- Left & Right HUD Bars -->
+  <rect x="32" y="42" width="120" height="80" rx="8" fill="#131A2A" stroke="#1F2937"/>
+  <rect x="48" y="60" width="88" height="8" rx="4" fill="#22D3EE"/>
+  <rect x="48" y="78" width="64" height="6" rx="3" fill="#4ADE80"/>
+  <rect x="48" y="94" width="76" height="6" rx="3" fill="#38BDF8" opacity="0.6"/>
+  <rect x="488" y="238" width="120" height="80" rx="8" fill="#131A2A" stroke="#1F2937"/>
+  <rect x="504" y="256" width="88" height="8" rx="4" fill="#4ADE80"/>
+  <rect x="504" y="274" width="52" height="6" rx="3" fill="#F87171"/>
+  <rect x="504" y="290" width="72" height="6" rx="3" fill="#22D3EE" opacity="0.7"/>
+</svg>

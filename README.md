@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PokeDev Portfolio
 
-## Getting Started
+A Pokémon inspired developer portfolio built with Next.js, React, TypeScript, and Tailwind CSS. Portfolio content lives in `src/config/portfolio.ts`; the page includes skills, projects, a trainer profile, and GitHub/LeetCode activity panels.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add your GitHub personal access token to `GITHUB_TOKEN` in `.env.local`. This file is ignored by Git; `.env.example` contains safe placeholders for the required variables.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Live coding stats
 
-## Learn More
+GitHub contribution history requires a personal access token with access to the GitHub GraphQL API. Set `GITHUB_TOKEN` in the server environment. Optional username overrides are `NEXT_PUBLIC_GITHUB_USERNAME` and `NEXT_PUBLIC_LEETCODE_USERNAME`.
 
-To learn more about Next.js, take a look at the following resources:
+If either stats API is unavailable, its panel is labeled unavailable and displays zeroed values rather than sample activity. The **Sync Stats** button requests fresh data.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Portfolio content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Update the trainer, social links, skills, achievements, and project entries in `src/config/portfolio.ts`. Add a resume file under `public/` and set `trainer.resumeUrl` to its path to show the resume link. Set project `liveUrl` or `sourceUrl` values to the actual project destinations to show those links.
 
-## Deploy on Vercel
+The contact form opens a message in the visitor's configured email application; it does not send or store messages on the server.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — start the development server
+- `npm run build` — create a production build
+- `npm run start` — serve a production build
+- `npm run lint` — run ESLint
