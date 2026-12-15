@@ -62,7 +62,7 @@ export const portfolioConfig = {
       "I treat every engineering challenge like a high-stakes Gym Battle—combining offensive/defensive security thinking, data-driven machine learning pipelines, and crisp full-stack architecture. Whether I'm auditing network traffic, optimizing C++ algorithms on LeetCode, or shipping Next.js interfaces, I'm always grinding for the next level.",
     location: "India",
     status: "Open for Internships & Full-Time Roles",
-    email: "abhay@pokedev.io",
+    email: "abhay2006.ab@gmail.com",
     resumeUrl: undefined as string | undefined,
     avatarImage: "/images/trainer-avatar.svg",
     socials: {
