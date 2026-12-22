@@ -33,7 +33,7 @@ export function RadarChart({ stats }: RadarChartProps) {
         viewBox={`0 0 ${size} ${size}`}
         className="h-36 w-36 sm:h-40 sm:w-40 overflow-visible"
         role="img"
-        aria-label="Trainer stat pentagon chart"
+        aria-label="Player stat pentagon chart"
       >
         {/* Concentric Pentagon Webs */}
         {levels.map((ratio, levelIdx) => {

@@ -8,21 +8,21 @@ export function BadgesSection() {
   return (
     <section id="badges" className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#1F2937] bg-[#131A2A]/70 p-6 sm:p-7">
-          <div className="mb-6 flex items-center justify-between gap-4">
+        <div className="border border-[#262930] bg-[#111318]/95 p-6 sm:p-7">
+          <div className="mb-6 flex items-center justify-between gap-4 border-b border-[#262930] pb-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10">
-                <Award className="h-4.5 w-4.5 text-amber-300" />
+              <div className="flex h-9 w-9 items-center justify-center border border-[#FF3B30]/40 bg-[#FF3B30]/10">
+                <Award className="h-4.5 w-4.5 text-[#FF3B30]" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">
-                  BADGES
+                <h2 className="font-mono text-base font-bold tracking-wider text-white uppercase sm:text-lg">
+                  05 // ACHIEVEMENTS &amp; BADGES
                 </h2>
-                <p className="font-mono text-xs text-slate-400">Certificates & credentials</p>
+                <p className="font-mono text-xs text-zinc-400">Certificates &amp; competition credentials</p>
               </div>
             </div>
-            <span className="hidden font-mono text-xs text-slate-400 sm:inline">
-              Verified achievements
+            <span className="hidden font-mono text-xs text-[#FF3B30] sm:inline">
+              [ UNLOCKED: {certificates.length} ]
             </span>
           </div>
 
@@ -30,7 +30,7 @@ export function BadgesSection() {
             {certificates.map((cert) => (
               <div
                 key={cert.id}
-                className="group rounded-xl border border-[#1F2937] bg-[#0B0F19]/90 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30"
+                className="group border border-[#262930] bg-[#0B0C0E]/95 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF3B30]/50"
               >
                 <div className="flex items-start gap-3">
                   <PokeballIcon theme={cert.badgeType} className="mt-0.5 h-7 w-7 shrink-0" />

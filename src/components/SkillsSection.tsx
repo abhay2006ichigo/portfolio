@@ -10,17 +10,17 @@ export function SkillsSection() {
   return (
     <section id="skills" className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#1F2937] bg-[#131A2A]/70 p-6 sm:p-7">
+        <div className="border border-[#262930] bg-[#111318]/95 p-6 sm:p-7">
           {/* Section Header */}
-          <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="mb-6 flex items-center justify-between gap-4 border-b border-[#262930] pb-4">
             <div className="flex items-center gap-3">
-              <PokeballIcon theme="ultra" className="h-5 w-5" />
-              <h2 className="font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">
-                TECHNICAL SKILLS
+              <PokeballIcon theme="poke" className="h-5 w-5" />
+              <h2 className="font-mono text-base font-bold tracking-wider text-white uppercase sm:text-lg">
+                03 // TECH INVENTORY &amp; SKILLS
               </h2>
             </div>
-            <span className="hidden font-mono text-xs text-slate-400 sm:inline">
-              Hover a skill card to inspect equipped tools
+            <span className="hidden font-mono text-xs text-[#FF3B30] sm:inline">
+              [ HOVER TO INSPECT LOADOUT ]
             </span>
           </div>
 
@@ -35,7 +35,7 @@ export function SkillsSection() {
                   key={skill.id}
                   onMouseEnter={() => setHoveredSkillId(skill.id)}
                   onMouseLeave={() => setHoveredSkillId(null)}
-                  className="group relative flex flex-col justify-between rounded-xl border border-[#1F2937] bg-[#0B0F19]/90 p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-600"
+                  className="group relative flex flex-col justify-between border border-[#262930] bg-[#0B0C0E]/95 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF3B30]/60"
                   style={{
                     boxShadow: isHovered ? `0 12px 28px -10px ${skill.glowColor}` : undefined,
                   }}

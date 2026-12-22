@@ -48,14 +48,14 @@ export function ProjectsSection() {
   );
 
   return (
-    <section id="quests" className="py-10">
+    <section id="projects" className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-400/10 text-amber-300">
+        <div className="mb-6 flex items-center gap-3 border-b border-[#262930] pb-4">
+          <span className="flex h-8 w-8 items-center justify-center border border-[#FF3B30]/40 bg-[#FF3B30]/10 text-[#FF3B30]">
             <Swords className="h-4 w-4" />
           </span>
-          <h2 className="font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">
-            FEATURED QUESTS (PROJECTS)
+          <h2 className="font-mono text-base font-bold tracking-wider text-white uppercase sm:text-lg">
+            01 // SELECTED WORK (QUESTS)
           </h2>
         </div>
 
@@ -66,10 +66,10 @@ export function ProjectsSection() {
               type="button"
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+              className={`cursor-pointer rounded-md px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase ${
                 activeFilter === filter
-                  ? "border-cyan-300/60 bg-cyan-300/15 text-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.16)]"
-                  : "border-slate-700 bg-[#131A2A] text-slate-400 hover:border-slate-500 hover:text-white"
+                  ? "retro-btn-tab-active"
+                  : "retro-btn-tab"
               }`}
             >
               {filter}

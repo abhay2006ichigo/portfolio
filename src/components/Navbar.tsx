@@ -1,88 +1,113 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useState } from "react";
+import { Gamepad2, Heart, Menu, X } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
-import { PokeballIcon } from "@/components/PokeballIcon";
 
 interface NavbarProps {
   onOpenBattleModal: () => void;
+  level?: number;
+  score?: number;
 }
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About Trainer", href: "#about" },
-  { label: "Technical Skills", href: "#skills" },
-  { label: "Badges", href: "#badges" },
-  { label: "Quest Log (Projects)", href: "#quests" },
-  { label: "Battle Record (Stats)", href: "#battle-record" },
+  { label: "ABOUT", href: "#about" },
+  { label: "WORK", href: "#projects" },
+  { label: "SKILLS", href: "#skills" },
+  { label: "STATS", href: "#battle-record" },
+  { label: "BADGES", href: "#badges" },
 ];
 
-export function Navbar({ onOpenBattleModal }: NavbarProps) {
+export function Navbar({ onOpenBattleModal, level }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { trainer } = portfolioConfig;
+  const displayLevel = level ?? trainer.level;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#1F2937]/80 bg-[#0B0F19]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <a href="#home" className="group flex items-center gap-2.5">
-          <span className="group-hover:animate-pokemon-catch transition-transform duration-300 group-hover:rotate-45">
-            <PokeballIcon theme="standard" className="h-6 w-6" />
-          </span>
-          <span className="font-mono text-base font-bold tracking-tight text-white sm:text-lg">
-            {portfolioConfig.brand.logoText}
-          </span>
+    <header className="sticky top-0 z-40 border-b border-[#262930] bg-[#0B0C0E]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        {/* Left: White Gamepad + Stacked Name */}
+        <a href="#home" className="group flex items-center gap-3">
+          <Gamepad2 className="h-6 w-6 text-white transition-transform duration-200 group-hover:scale-105" />
+          <div className="flex flex-col font-mono text-xs font-bold leading-tight tracking-wider text-white uppercase">
+            <span>{trainer.firstName}</span>
+            <span>{trainer.lastName}</span>
+          </div>
         </a>
 
-        {/* Center Navigation Links (Desktop) */}
-        <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-xs font-medium tracking-wide text-slate-300 transition-colors hover:text-cyan-300 xl:text-sm"
-            >
-              {item.label}
-            </a>
+        {/* Center: Pipe-Separated Uppercase Links */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {navLinks.map((link, idx) => (
+            <React.Fragment key={link.href}>
+              {idx > 0 && <span className="px-2 text-zinc-700">|</span>}
+              <a
+                href={link.href}
+                className="px-2 py-1 font-mono text-xs font-medium tracking-widest text-zinc-400 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            </React.Fragment>
           ))}
-        </nav>
-
-        {/* Right CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-3">
+          <span className="px-2 text-zinc-700">|</span>
           <button
             type="button"
             onClick={onOpenBattleModal}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all hover:-translate-y-0.5 hover:bg-cyan-50 hover:shadow-[0_0_24px_rgba(56,189,248,0.45)] sm:text-sm cursor-pointer"
+            className="cursor-pointer px-2 py-1 font-mono text-xs font-medium tracking-widest text-zinc-400 transition-colors hover:text-[#FF3B30]"
           >
-            <PokeballIcon theme="standard" className="h-4 w-4" />
-            <span>{portfolioConfig.brand.ctaLabel}</span>
+            CONTACT
           </button>
+        </nav>
 
+        {/* Right: P1 / LEVEL XX ♥♥♥ Pill */}
+        <div className="flex items-center gap-2.5">
+          <div className="hidden items-center gap-3 rounded border border-[#262930] bg-[#111318] px-3.5 py-1.5 font-mono text-xs sm:flex">
+            <span className="text-zinc-300">
+              <span className="font-bold text-[#FF3B30]">P1</span> / LEVEL {displayLevel}
+            </span>
+            <span className="flex items-center gap-1 text-[#FF3B30]" aria-label="3 lives">
+              <Heart className="h-3.5 w-3.5 fill-[#FF3B30]" />
+              <Heart className="h-3.5 w-3.5 fill-[#FF3B30]" />
+              <Heart className="h-3.5 w-3.5 fill-[#FF3B30]" />
+            </span>
+          </div>
+
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-[#1F2937] bg-[#131A2A] p-2 text-slate-300 hover:text-white lg:hidden cursor-pointer"
+            className="retro-btn-secondary rounded p-2 lg:hidden cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-[#1F2937] bg-[#0B0F19]/95 px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-3">
-            {navLinks.map((item) => (
+        <div className="border-t border-[#262930] bg-[#0B0C0E] px-4 py-4 lg:hidden">
+          <nav className="flex flex-col gap-2">
+            {navLinks.map((link) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={link.href}
+                href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-[#131A2A] hover:text-cyan-300"
+                className="rounded border border-[#262930] bg-[#111318] px-3 py-2 font-mono text-xs font-semibold tracking-wider text-zinc-300 hover:border-[#FF3B30] hover:text-white"
               >
-                {item.label}
+                {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenBattleModal();
+              }}
+              className="retro-btn-primary mt-1 cursor-pointer rounded px-4 py-2.5 text-center font-mono text-xs font-bold uppercase"
+            >
+              [ CONTACT ]
+            </button>
           </nav>
         </div>
       )}

@@ -37,15 +37,15 @@ export interface CertificateBadge {
 
 export const portfolioConfig = {
   brand: {
-    logoText: "<PokeDev.io />",
+    logoText: "<RetroSec.io />",
     ctaLabel: "Battle & Hire Me",
   },
   trainer: {
     firstName: "ABHAY",
     lastName: "VISHWAKRAMA",
-    subtitle: "Hi, I'm Abhay — Developer & Trainer",
+    subtitle: "Hi, I'm Abhay — Cybersecurity Student & Player 1",
     level: 19,
-    classTitle: "DEVELOPER",
+    classTitle: "CYBERSEC",
     hp: {
       current: 100,
       max: 100,
@@ -57,11 +57,11 @@ export const portfolioConfig = {
       githubRepository: 100,
       leetcodeSolved: 40,
     },
-    bio: "Crafting resilient full-stack applications, hunting security vulnerabilities, and training intelligent ML models across the digital ecosystem. Specialized in Cybersecurity, Machine Learning, and Full-Stack Web Development.",
+    bio: "Cybersecurity student exploring offensive & defensive security, hunting vulnerabilities, and building security-focused tools and ML models. Focused on Cybersecurity, Machine Learning, and Python/C++.",
     aboutExtended:
-      "I treat every engineering challenge like a high-stakes Gym Battle—combining offensive/defensive security thinking, data-driven machine learning pipelines, and crisp full-stack architecture. Whether I'm auditing network traffic, optimizing C++ algorithms on LeetCode, or shipping Next.js interfaces, I'm always grinding for the next level.",
+      "I treat every security challenge like a high-stakes Boss Battle—combining offensive/defensive security thinking, network analysis, and data-driven machine learning. Whether I'm auditing network traffic, practicing CTF challenges, or sharpening C++ & Python problem-solving on LeetCode, I'm always grinding for the next level.",
     location: "India",
-    status: "Open for Internships & Full-Time Roles",
+    status: "Cybersecurity Student · Open for Internships",
     email: "abhay2006.ab@gmail.com",
     resumeUrl: undefined as string | undefined,
     avatarImage: "/images/trainer-avatar.svg",
@@ -157,8 +157,8 @@ export const portfolioConfig = {
       badgeType: "master",
     },
     {
-      title: "Full-Stack Ace",
-      subtitle: "Next.js, TypeScript & Cloud APIs",
+      title: "CTF & Lab Challenger",
+      subtitle: "Network Analysis, Linux & Security Labs",
       badgeType: "poke",
     },
     {
@@ -176,6 +176,31 @@ export const portfolioConfig = {
       credentialUrl: "https://coursera.org/verify/LXYFI93NWZ67",
       documentUrl: "/certificates/create-your-first-python-program-from-ust.pdf",
       badgeType: "ultra",
+    },
+    {
+      id: "hackerrank-python-basic",
+      title: "Python (Basic)",
+      issuer: "HackerRank",
+      date: "Dec 14, 2026",
+      credentialUrl: "https://www.hackerrank.com/certificates/9f8866f1f68f",
+      documentUrl: "/certificates/hackerrank-python-basic.jpg",
+      badgeType: "safari",
+    },
+    {
+      id: "promptwars-codex-monarch",
+      title: "PromptWars x Codex Monarch — Vibe-Coding Hackathon",
+      issuer: "Google for Developers · H2S · Scalive",
+      date: "Nov 29, 2026",
+      documentUrl: "/certificates/promptwars-codex-monarch.jpg",
+      badgeType: "master",
+    },
+    {
+      id: "the-code-heist-1st-runner-up",
+      title: "The Code Heist — 1st Runner-Up",
+      issuer: "GDG on Campus LNCTS · LNCT Group of Colleges",
+      date: "Dec 19, 2026",
+      documentUrl: "/certificates/the-code-heist-1st-runner-up.jpg",
+      badgeType: "great",
     },
   ] satisfies CertificateBadge[],
 };

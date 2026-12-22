@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abhay Vishwakrama | PokeDev.io — Developer & Trainer",
+  title: "Abhay Vishwakrama | RetroSec.io — Cybersecurity Student & Player 1",
   description:
-    "Dark-mode Pokémon Trainer & RPG HUD developer portfolio featuring Cybersecurity, Machine Learning, Full-Stack Web Development, and live GitHub & LeetCode Battle Records.",
+    "Dark-mode Retro Game & RPG HUD portfolio for a Cybersecurity student featuring Cybersecurity, Machine Learning, and live GitHub & LeetCode Battle Records.",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },

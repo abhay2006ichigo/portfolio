@@ -59,7 +59,7 @@ export function BattleModal({ open, onClose }: BattleModalProps) {
               id="battle-modal-title"
               className="font-display text-lg font-bold tracking-wide text-white"
             >
-              CHALLENGE &amp; HIRE TRAINER
+              CHALLENGE &amp; HIRE PLAYER
             </h3>
             <p className="text-xs text-slate-400">
               Send a quest invite, collaboration request, or interview challenge.
@@ -107,14 +107,14 @@ export function BattleModal({ open, onClose }: BattleModalProps) {
         <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
               <label className="mb-1 block font-mono text-xs text-slate-300">
-                Trainer / Recruiter Name
+                Player / Recruiter Name
               </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Professor Oak"
+                placeholder="Player Two"
                 className="w-full rounded-xl border border-[#1F2937] bg-[#0B0F19] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
               />
             </div>
@@ -128,7 +128,7 @@ export function BattleModal({ open, onClose }: BattleModalProps) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="oak@kanto.dev"
+                placeholder="p2@arcade.sec"
                 className="w-full rounded-xl border border-[#1F2937] bg-[#0B0F19] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
               />
             </div>
@@ -149,10 +149,10 @@ export function BattleModal({ open, onClose }: BattleModalProps) {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-950 transition-all hover:bg-cyan-300 cursor-pointer"
+              className="retro-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase cursor-pointer"
             >
               <Send className="h-4 w-4" />
-              <span>Send Challenge</span>
+              <span>[ SEND CHALLENGE ]</span>
             </button>
         </form>
       </div>

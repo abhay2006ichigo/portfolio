@@ -127,13 +127,13 @@ export function BattleRecordSection({
     <section id="battle-record" className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Section Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#262930] pb-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+            <span className="flex h-8 w-8 items-center justify-center border border-[#FF3B30]/40 bg-[#FF3B30]/10 text-[#FF3B30]">
               <Swords className="h-4 w-4" />
             </span>
-            <h2 className="font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">
-              ⚔️ LIVE BATTLE RECORD (CODING STATS)
+            <h2 className="font-mono text-base font-bold tracking-wider text-white uppercase sm:text-lg">
+              04 // BATTLE RECORD (GIT &amp; LEETCODE)
             </h2>
           </div>
 
@@ -141,10 +141,10 @@ export function BattleRecordSection({
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#1F2937] bg-[#131A2A] px-3.5 py-2 font-mono text-xs font-semibold text-slate-200 transition-all hover:border-cyan-400/50 hover:text-cyan-300 disabled:opacity-50 cursor-pointer"
+            className="retro-btn-secondary inline-flex items-center gap-2 rounded px-3.5 py-2 font-mono text-xs font-bold tracking-wider uppercase disabled:opacity-50 cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-cyan-300" : ""}`} />
-            <span>{isRefreshing ? "Syncing..." : "Sync Stats"}</span>
+            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin text-[#FF3B30]" : ""}`} />
+            <span>{isRefreshing ? "[ SYNCING... ]" : "[ SYNC STATS ]"}</span>
           </button>
         </div>
 
@@ -153,7 +153,7 @@ export function BattleRecordSection({
         ) : (
           <>
             {/* Unified Daily Grind / Combined XP Summary Bar */}
-            <div className="rounded-2xl border border-cyan-400/30 bg-gradient-to-r from-[#131A2A] via-[#152036] to-[#131A2A] p-4 sm:p-5">
+            <div className="border border-[#FF3B30]/35 bg-[#111318]/95 p-4 sm:p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex flex-wrap items-center gap-6">
                   <div className="flex items-center gap-3">

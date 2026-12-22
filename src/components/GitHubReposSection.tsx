@@ -122,21 +122,21 @@ export function GitHubReposSection() {
   return (
     <section id="github-repos" className="py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#262930] pb-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+            <span className="flex h-9 w-9 items-center justify-center border border-[#FF3B30]/40 bg-[#FF3B30]/10 text-[#FF3B30]">
               <GitBranch className="h-4.5 w-4.5" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">CODE VAULT (GITHUB REPOSITORIES)</h2>
-                {!loading && !error && <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">{totalCount} PUBLIC</span>}
+                <h2 className="font-mono text-base font-bold tracking-wider text-white uppercase sm:text-lg">ARCHIVE // GITHUB REPOS</h2>
+                {!loading && !error && <span className="border border-[#FF3B30]/40 bg-[#FF3B30]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF3B30]">[ {totalCount} PUBLIC ]</span>}
               </div>
-              <p className="mt-1 font-mono text-xs text-slate-400">Trainer Pokédex · Repository Archive</p>
+              <p className="mt-1 font-mono text-xs text-zinc-400">Retro Archive · Repository Vault</p>
             </div>
           </div>
-          <a href={`https://github.com/${githubUsername}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-100">
-            View Full GitHub Profile <span aria-hidden="true">↗</span>
+          <a href={`https://github.com/${githubUsername}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#FF3B30] transition-colors hover:text-white">
+            [ FULL GITHUB PROFILE ↗ ]
           </a>
         </div>
 
@@ -148,7 +148,7 @@ export function GitHubReposSection() {
             </label>
             <div className="flex flex-wrap gap-2" aria-label="Filter repositories by language">
               {languages.map((language) => (
-                <button key={language} type="button" onClick={() => setLanguageFilter(language)} aria-pressed={languageFilter === language} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${languageFilter === language ? "border-cyan-300/50 bg-cyan-300/10 text-cyan-200" : "border-slate-700 bg-[#0B0F19] text-slate-400 hover:border-slate-500 hover:text-white"}`}>
+                <button key={language} type="button" onClick={() => setLanguageFilter(language)} aria-pressed={languageFilter === language} className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs font-bold uppercase ${languageFilter === language ? "retro-btn-tab-active" : "retro-btn-tab"}`}>
                   {language}
                 </button>
               ))}
@@ -173,7 +173,7 @@ export function GitHubReposSection() {
                   <h3 className="break-all text-base font-bold text-white transition-colors group-hover:text-cyan-200">{repo.name}</h3>
                   {repo.language && <span className={`shrink-0 rounded-md border px-2 py-1 font-mono text-[10px] font-semibold ${languageStyles[repo.language] ?? "border-slate-500/30 bg-slate-500/10 text-slate-300"}`}>{repo.language}</span>}
                 </div>
-                <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm leading-relaxed text-slate-400">{repo.description || "Trainer source code repository."}</p>
+                <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm leading-relaxed text-slate-400">{repo.description || "Player 1 source code repository."}</p>
                 {repo.topics.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{repo.topics.slice(0, 5).map((topic) => <span key={topic} className="rounded-md border border-[#273449] bg-[#0B0F19] px-2 py-1 font-mono text-[10px] text-slate-400">{topic}</span>)}</div>}
                 <div className="mt-auto pt-5">
                   <div className="flex items-center gap-3 border-b border-[#263247] pb-3 font-mono text-[10px] text-slate-400">
@@ -200,7 +200,7 @@ export function GitHubReposSection() {
             </button>
           </div>
         )}
-        <div className="mt-5 flex items-center justify-center gap-2 font-mono text-[10px] text-slate-600"><PokeballIcon theme="dark" className="h-3.5 w-3.5" />Synced with the trainer&apos;s public GitHub archive</div>
+        <div className="mt-5 flex items-center justify-center gap-2 font-mono text-[10px] text-slate-600"><PokeballIcon theme="dark" className="h-3.5 w-3.5" />Synced with Player 1&apos;s public GitHub archive</div>
       </div>
     </section>
   );
