@@ -2,13 +2,10 @@ export type BallTheme = "great" | "master" | "poke" | "ultra" | "safari";
 
 export interface SkillConfig {
   id: string;
+  slot: string;
   name: string;
-  ballTheme: BallTheme;
-  atk: number;
-  def: number;
-  accentColor: string;
-  barGradient: string;
-  glowColor: string;
+  categoryLabel: string;
+  accent: "green" | "cyan" | "purple";
   description: string;
   tools: string[];
 }
@@ -64,7 +61,7 @@ export const portfolioConfig = {
     status: "Cybersecurity Student · Open for Internships",
     email: "abhay2006.ab@gmail.com",
     resumeUrl: undefined as string | undefined,
-    avatarImage: "/images/trainer-avatar.svg",
+    avatarImage: "/images/player-avatar.jpg",
     socials: {
       github: "https://github.com/abhay2006ichigo",
       leetcode: "https://leetcode.com/u/abhay2006_/",
@@ -85,64 +82,63 @@ export const portfolioConfig = {
   ] satisfies RadarStat[],
   skills: [
     {
+      id: "web-development",
+      slot: "SLOT 01",
+      name: "Web Development",
+      categoryLabel: "API & AI WEB SYSTEMS",
+      accent: "cyan",
+      description: "Backend web frameworks and AI-powered application integration",
+      tools: ["FastAPI", "Flask", "Prompt Engineering", "AI Integration"],
+    },
+    {
+      id: "python-development",
+      slot: "SLOT 02",
+      name: "Python Development",
+      categoryLabel: "CORE SCRIPTING & OOP",
+      accent: "green",
+      description: "HTTP automation, object-oriented design, and algorithmic problem solving",
+      tools: [
+        "Python",
+        "Requests",
+        "Object-Oriented Programming (OOP)",
+        "Data Structures & Algorithms (DSA)",
+      ],
+    },
+    {
+      id: "machine-learning-ai",
+      slot: "SLOT 03",
+      name: "Machine Learning & AI",
+      categoryLabel: "INTELLIGENT SYSTEMS",
+      accent: "purple",
+      description: "Foundational machine learning, generative models, and autonomous agent workflows",
+      tools: ["ML Fundamentals", "Prompt Engineering", "Generative AI", "AI Agents"],
+    },
+    {
       id: "cybersecurity",
+      slot: "SLOT 04",
       name: "Cybersecurity",
-      ballTheme: "great",
-      atk: 2,
-      def: 3,
-      accentColor: "#38BDF8",
-      barGradient: "from-cyan-400 to-sky-500",
-      glowColor: "rgba(56, 189, 248, 0.35)",
-      description: "Network defense, vulnerability assessment & CTF exploitation",
-      tools: ["Wireshark", "Burp Suite", "Nmap", "Metasploit", "OWASP", "Linux"],
+      categoryLabel: "OFFENSIVE & DEFENSIVE OPS",
+      accent: "green",
+      description: "Linux environments, network reconnaissance, and web application security",
+      tools: ["Linux", "Kali Linux", "Nmap", "Computer Networking", "Web Application Security"],
     },
     {
-      id: "machine-learning",
-      name: "Machine Learning",
-      ballTheme: "master",
-      atk: 1,
-      def: 3,
-      accentColor: "#C084FC",
-      barGradient: "from-purple-400 to-fuchsia-500",
-      glowColor: "rgba(192, 132, 252, 0.35)",
-      description: "Deep learning, anomaly detection & predictive modeling",
-      tools: ["PyTorch", "Scikit-Learn", "TensorFlow", "Pandas", "NumPy", "OpenCV"],
+      id: "cpp-development",
+      slot: "SLOT 05",
+      name: "C++ Development",
+      categoryLabel: "ALGORITHMS & DSA",
+      accent: "cyan",
+      description: "Structured problem solving, complexity analysis, and core data structures",
+      tools: ["C++", "OOP", "DSA", "Problem Solving", "Time & Space Complexity", "Algorithms"],
     },
     {
-      id: "web-dev",
-      name: "Web Dev",
-      ballTheme: "poke",
-      atk: 5,
-      def: 4,
-      accentColor: "#F87171",
-      barGradient: "from-rose-400 to-red-500",
-      glowColor: "rgba(248, 113, 113, 0.35)",
-      description: "Modern full-stack interfaces, APIs & real-time systems",
-      tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-    },
-    {
-      id: "python",
-      name: "Python",
-      ballTheme: "ultra",
-      atk: 6,
-      def: 8,
-      accentColor: "#FACC15",
-      barGradient: "from-amber-300 to-yellow-500",
-      glowColor: "rgba(250, 204, 21, 0.35)",
-      description: "Automation, security scripting, data pipelines & backends",
-      tools: ["FastAPI", "Flask", "Scapy", "AsyncIO", "Pytest", "Jupyter"],
-    },
-    {
-      id: "cpp",
-      name: "C++",
-      ballTheme: "safari",
-      atk: 5,
-      def: 4,
-      accentColor: "#4ADE80",
-      barGradient: "from-emerald-400 to-green-500",
-      glowColor: "rgba(74, 222, 128, 0.35)",
-      description: "Competitive programming, DSA & systems-level performance",
-      tools: ["STL", "Modern C++20", "CMake", "GDB", "Memory Profiling", "DSA"],
+      id: "tools-platforms",
+      slot: "SLOT 06",
+      name: "Tools & Platforms",
+      categoryLabel: "DEV & DEPLOYMENT GEAR",
+      accent: "purple",
+      description: "Version control, terminal workflows, databases, and cloud deployment",
+      tools: ["Git", "GitHub", "Linux Terminal", "Supabase", "Vercel", "VS Code", "PostgreSQL"],
     },
   ] satisfies SkillConfig[],
   achievements: [
